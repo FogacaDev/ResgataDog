@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Doador - ResgataDog</title>
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="doador-theme">
+    <!-- NAVBAR do Dashboard -->
+    <header class="navbar dashboard-nav">
+        <div class="nav-left">
+            <img src="img/logo.png" class="logo" alt="Resgata Dog" onclick="window.location.href='index.html'">
+            <div class="perfil-info">
+                <span id="currentProfile" class="profile-badge">
+                    <i class="fas fa-building"></i> Doador
+                </span>
+                <button id="switchProfileBtn" class="btn-switch" onclick="trocarParaAdotante()">
+                    <i class="fas fa-exchange-alt"></i> Trocar para Adotante
+                </button>
+            </div>
+
+            <!-- Indicador de Status -->
+            <div class="status-indicator">
+                <div class="status-dot online" title="Online"></div>
+                <span>Sistema Online</span>
+            </div>
+        </div>
+
+        <nav class="nav-right">
+            <div class="user-menu">
+                <!-- Notificações -->
+                <div class="notification-wrapper">
+                    <button class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notificações</h3>
+                            <button class="mark-all-read" onclick="marcarTodasLidas()">Marcar todas como lidas</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <!-- Notificações serão carregadas aqui -->
+                        </div>
+                        <a href="#" class="see-all" onclick="verTodasNotificacoes()">Ver todas as notificações</a>
+                    </div>
+                </div>
+
+                <span id="userGreeting" class="user-greeting">Carregando...</span>
+                <div class="dropdown">
+                    <button class="dropdown-btn" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#" onclick="abrirMeusDados()">
+                            <i class="fas fa-user-edit"></i> Meus Dados
+                        </a>
+                        <a href="#" onclick="abrirConfiguracoes()">
+                            <i class="fas fa-cog"></i> Configurações
+                        </a>
+                        <a href="#" onclick="abrirRelatorios()">
+                            <i class="fas fa-chart-line"></i> Relatórios
+                        </a>
+                        <hr>
+                        <a href="#" onclick="logout()" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+        <!-- Seção de Boas-vindas para Doador -->
+        <section class="welcome-section">
+            <div class="welcome-card doador-welcome">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1 id="welcomeTitle">
+                            <i class="fas fa-paw"></i> Dashboard da ONG
+                            <span class="ong-name" id="ongName">ResgataDog</span>
+                        </h1>
+                        <p id="profileDescription" class="profile-description">
+                            <i class="fas fa-chart-line"></i> Gerencie seus dogs, visualize estatísticas e acompanhe
+                            adoções em tempo real.
+                        </p>
+                    </div>
+                    <button class="btn-emergency" onclick="ativarModoEmergencia()" id="emergencyBtn">
+                        <i class="fas fa-exclamation-triangle"></i> Modo Emergência
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats-grid">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-dog"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="dogsCount">0</h3>
+                                <p>Dogs Cadastrados</p>
+                            </div>
+                            <span class="stat-trend positive">+2 esta semana</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-success">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="adocoesCount">0</h3>
+                                <p>Adoções Concluídas</p>
+                            </div>
+                            <span class="stat-trend positive">+12%</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-warning">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="pendentesCount">0</h3>
+                                <p>Solicitações Pendentes</p>
+                            </div>
+                            <span class="stat-trend negative">-2 hoje</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-info">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="avaliacaoCount">4.8</h3>
+                                <p>Avaliação Média</p>
+                            </div>
+                            <span class="stat-trend positive">↗️</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conteúdo Principal do Doador -->
+        <div class="dashboard-content">
+            <!-- Ações Rápidas -->
+            <div class="quick-actions-section">
+                <h2 class="section-title">
+                    <i class="fas fa-bolt"></i> Ações Rápidas
+                </h2>
+                <div class="quick-actions-grid">
+                    <button class="quick-action" onclick="cadastrarNovoDog()">
+                        <div class="action-icon add">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <span>Cadastrar Dog</span>
+                    </button>
+                    <button class="quick-action" onclick="verSolicitacoes()">
+                        <div class="action-icon message">
+                            <i class="fas fa-envelope"></i>
+                            <span class="action-badge" id="solicitacoesBadge">0</span>
+                        </div>
+                        <span>Ver Solicitações</span>
+                    </button>
+                    <button class="quick-action" onclick="gerarRelatorio()">
+                        <div class="action-icon chart">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <span>Gerar Relatório</span>
+                    </button>
+                    <button class="quick-action" onclick="agendarVisita()">
+                        <div class="action-icon calendar">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <span>Agendar Visita</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Seção de Dogs -->
+            <div class="dogs-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-list"></i> Meus Dogs
+                        <span class="section-badge" id="totalDogsBadge">0</span>
+                    </h2>
+                    <div class="section-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="searchDogs" placeholder="Buscar dog..." oninput="filtrarDogs()">
+                        </div>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active" data-filter="all" onclick="filtrarPorStatus('all')">
+                                Todos
+                            </button>
+                            <button class="filter-tab" data-filter="disponivel"
+                                onclick="filtrarPorStatus('disponivel')">
+                                Disponíveis
+                            </button>
+                            <button class="filter-tab" data-filter="processo" onclick="filtrarPorStatus('processo')">
+                                Em Processo
+                            </button>
+                            <button class="filter-tab" data-filter="urgente" onclick="filtrarPorStatus('urgente')">
+                                Urgentes
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dogs-grid" id="dogsGrid">
+                    <!-- Dogs serão carregados aqui -->
+                    <div class="loading-dogs">
+                        <div class="spinner"></div>
+                        <p>Carregando seus dogs...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Estatísticas -->
+            <div class="stats-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-pie"></i> Estatísticas
+                </h2>
+                <div class="stats-grid">
+                    <div class="chart-card">
+                        <h3>Status dos Dogs</h3>
+                        <div class="chart-container">
+                            <canvas id="statusChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Adoções por Mês</h3>
+                        <div class="chart-container">
+                            <canvas id="adoptionsChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Cadastro de Dog -->
+        <div class="modal-overlay" id="dogModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-dog"></i> Cadastrar Novo Dog</h2>
+                    <button class="modal-close" onclick="fecharModalDog()">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <form id="dogForm" onsubmit="salvarDog(event)">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="dogName">
+                                    <i class="fas fa-font"></i> Nome do Dog *
+                                </label>
+                                <input type="text" id="dogName" required placeholder="Ex: Rex, Luna">
+                            </div>
+                            <div class="form-group">
+                                <label for="dogAge">
+                                    <i class="fas fa-birthday-cake"></i> Idade
+                                </label>
+                                <input type="text" id="dogAge" placeholder="Ex: 2 anos">
+                            </div>
+                            <div class="form-group">
+                                <label for="dogSize">
+                                    <i class="fas fa-weight"></i> Porte
+                                </label>
+                                <select id="dogSize">
+                                    <option value="pequeno">Pequeno</option>
+                                    <option value="medio">Médio</option>
+                                    <option value="grande">Grande</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="dogStatus">
+                                    <i class="fas fa-info-circle"></i> Status
+                                </label>
+                                <select id="dogStatus">
+                                    <option value="disponivel">Saudável</option>
+                                    <option value="processo">Doente</option>
+                                    <option value="urgente">Machucado</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="dogTemperamento">
+                                    <i class="fas fa-info-circle"></i> Temperamento
+                                </label>
+                                <select id="dogTemperamento">
+                                    <option value="disponivel">Dócil</option>
+                                    <option value="processo">Bravo</option>
+                                    <option value="urgente">Brincalhão</option>
+                                    <option value="urgente">Dorminhoco</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dogDescription">
+                                <i class="fas fa-align-left"></i> Descrição
+                            </label>
+                            <textarea id="dogDescription" rows="3"
+                                placeholder="Descreva a situação do dog com detalhes, personalidade, cuidados especiais, situação de saúde..."></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="doadorDescription">
+                                <i class="fas fa-align-left"></i> Motivo
+                            </label>
+                            <textarea id="doadorDescription" rows="3"
+                                placeholder="Descreva quais os motivos da doação..."></textarea>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <i class="fas fa-camera"></i> Foto do Dog
+                            </label>
+                            <div class="image-upload" onclick="document.getElementById('dogPhoto').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <p>Clique para adicionar foto</p>
+                                <input type="file" id="dogPhoto" accept="image/*" hidden onchange="previewImage(event)">
+                            </div>
+                            <div class="image-preview" id="imagePreview"></div>
+                        </div>
+
+                        <div class="modal-actions">
+                            <button type="button" class="btn-secondary" onclick="fecharModalDog()">
+                                Cancelar
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Cadastrar Dog
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes do Dog -->
+        <div class="modal-overlay" id="dogDetailModal">
+            <div class="modal-content">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab-main" id="fabMain">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" onclick="cadastrarNovoDog()" title="Cadastrar Dog">
+                <i class="fas fa-dog"></i>
+            </button>
+            <button class="fab-item" onclick="criarCampanha()" title="Criar Campanha">
+                <i class="fas fa-bullhorn"></i>
+            </button>
+            <button class="fab-item" onclick="agendarVisita()" title="Agendar Visita">
+                <i class="fas fa-calendar"></i>
+            </button>
+            <button class="fab-item" onclick="verSolicitacoes()" title="Solicitações">
+                <i class="fas fa-envelope"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-paw"></i>
+                    <span>ResgataDog</span>
+                </div>
+                <p class="footer-tagline">Conectando cães a lares amorosos</p>
+                <div class="social-links">
+                    <a href="#" class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Dashboard</h3>
+                <a href="#" onclick="cadastrarNovoDog()">Cadastrar Dog</a>
+                <a href="#" onclick="verSolicitacoes()">Solicitações</a>
+                <a href="#" onclick="gerarRelatorio()">Relatórios</a>
+                <a href="#" onclick="abrirConfiguracoes()">Configurações</a>
+            </div>
+
+            <div class="footer-support">
+                <h3>Suporte</h3>
+                <p><i class="fas fa-envelope"></i> renan.fogaca@hotmail.com</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <button class="support-btn" onclick="abrirChatSuporte()">
+                    <i class="fas fa-headset"></i> Suporte Online
+                </button>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Resgata Dog. Dashboard Doador v2.0</p>
+            <div class="system-status">
+                <span class="status-indicator">
+                    <i class="fas fa-circle online"></i> Sistema Online
+                </span>
+                <span class="status-indicator">
+                    <i class="fas fa-shield-alt"></i> Dados Seguros
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/shared-functions.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>

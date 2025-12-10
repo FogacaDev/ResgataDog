@@ -1,0 +1,94 @@
+<!-- cadastro.html (atualizado) -->
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro - ResgataDog</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body class="login-body">
+    <div class="login-overlay">
+        <div class="cadastro-box">
+            <button class="btn-voltar" onclick="history.back()">← Voltar</button>
+            
+            <h1>📝 Cadastre-se</h1>
+            
+            <!-- Mensagens de feedback -->
+            <div id="feedbackMessage" class="feedback-message"></div>
+            
+            <div class="form-group">
+                <label for="tipoCadastro">Tipo de Conta</label>
+                <select id="tipoCadastro" class="cadastro-select">
+                    <option value="">Selecione seu perfil</option>
+                    <option value="adotante">Quero Adotar</option>
+                    <option value="divulgador">Quero Doar</option>
+                </select>
+                <div id="tipoError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="nome">Nome completo</label>
+                <input type="text" id="nome" class="cadastro-input" placeholder="Digite seu nome completo">
+                <div id="nomeError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" class="cadastro-input" placeholder="seu@email.com">
+                <div id="emailError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="senha">Senha</label>
+                <input type="password" id="senha" class="cadastro-input" placeholder="Mínimo 6 caracteres">
+                <div id="senhaError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="confirmarSenha">Confirmar senha</label>
+                <input type="password" id="confirmarSenha" class="cadastro-input" placeholder="Digite a senha novamente">
+                <div id="confirmarError" class="error-message"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="telefone">Telefone (opcional)</label>
+                <input type="tel" id="telefone" class="cadastro-input" placeholder="(11) 99999-9999">
+            </div>
+            
+            <!-- Campos extras para divulgador -->
+            <div id="camposDivulgador">
+                <div class="form-group">
+                    <label for="nomeONG">Nome da ONG/Responsável</label>
+                    <input type="text" id="nomeONG" class="cadastro-input" placeholder="Ex: ONG Amigo Fiel">
+                    <div id="ongError" class="error-message"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="endereco">Localização</label>
+                    <input type="text" id="endereco" class="cadastro-input" placeholder="Cidade - Estado">
+                    <div id="enderecoError" class="error-message"></div>
+                </div>
+            </div>
+            
+            <div class="termos-check">
+                <input type="checkbox" id="termos" required>
+                <label for="termos">
+                    Concordo com os <a href="#" onclick="alert('Termos de serviço serão adicionados')">Termos de Serviço</a> e 
+                    <a href="#" onclick="alert('Política de privacidade será adicionada')">Política de Privacidade</a>
+                </label>
+            </div>
+            
+            <button onclick="cadastrar()" class="cadastro-btn"> 🐾 Criar Conta 🐾 </button>
+            
+            <p class="cadastro">
+                Já tem conta? <a href="login.html">Faça login</a>
+            </p>
+        </div>
+    </div>
+    
+    <script src="js/cadastro.js"></script>
+</body>
+</html>

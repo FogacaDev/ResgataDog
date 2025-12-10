@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Adotante - ResgataDog</title>
+    <link rel="stylesheet" href="css/dashboard-adotante.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="adotante-theme">
+    <!-- NAVBAR do Dashboard Adotante -->
+    <header class="navbar dashboard-nav">
+        <div class="nav-left">
+            <img src="img/logo.png" class="logo" alt="Resgata Dog" onclick="window.location.href='index.html'">
+            <div class="perfil-info">
+                <span id="currentProfile" class="profile-badge adotante">
+                    <i class="fas fa-user-heart"></i> Adotante
+                </span>
+                <button id="switchProfileBtn" class="btn-switch">
+                    <i class="fas fa-exchange-alt"></i> Trocar para Doador
+                </button>
+            </div>
+
+            <!-- Indicador de Status -->
+            <div class="status-indicator">
+                <div class="status-dot online" title="Online"></div>
+                <span>Buscando seu novo amigo</span>
+            </div>
+        </div>
+
+        <nav class="nav-right">
+            <div class="user-menu">
+                <!-- Notificações -->
+                <div class="notification-wrapper">
+                    <button class="notification-bell" id="notificationBell">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-count" id="notificationCount">0</span>
+                    </button>
+                    <div class="notification-dropdown" id="notificationDropdown">
+                        <div class="notification-header">
+                            <h3>Notificações</h3>
+                            <button class="mark-all-read" onclick="marcarTodasLidas()">Marcar todas como lidas</button>
+                        </div>
+                        <div class="notification-list" id="notificationList">
+                            <!-- Notificações serão carregadas aqui -->
+                        </div>
+                        <a href="#" class="see-all" onclick="verTodasNotificacoes()">Ver todas as notificações</a>
+                    </div>
+                </div>
+
+                <!-- Favoritos -->
+                <div class="favorites-indicator">
+                    <button class="favorites-btn" onclick="window.location.href='meus-favoritos.html'">
+                        <i class="fas fa-heart"></i>
+                        <span class="favorites-count" id="favoritesCount">0</span>
+                    </button>
+                </div>
+
+                <span id="userGreeting" class="user-greeting">Carregando...</span>
+                <div class="dropdown">
+                    <button class="dropdown-btn" id="userMenuBtn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="perfil-adotante.html">
+                            <i class="fas fa-user-edit"></i> Meu Perfil
+                        </a>
+                        <a href="minhas-solicitacoes.html">
+                            <i class="fas fa-clipboard-list"></i> Minhas Solicitações
+                        </a>
+                        <a href="meus-favoritos.html">
+                            <i class="fas fa-heart"></i> Meus Favoritos
+                        </a>
+                        <a href="#" onclick="abrirPreferencias()">
+                            <i class="fas fa-sliders-h"></i> Preferências
+                        </a>
+                        <hr>
+                        <a href="#" onclick="logout()" class="logout-btn">
+                            <i class="fas fa-sign-out-alt"></i> Sair
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="dashboard-main">
+        <!-- Seção de Boas-vindas para Adotante -->
+        <section class="welcome-section">
+            <div class="welcome-card adotante-welcome">
+                <div class="welcome-header">
+                    <div class="welcome-text">
+                        <h1 id="welcomeTitle">
+                            <i class="fas fa-search-heart"></i> Encontre seu novo melhor amigo,
+                            <span id="userName">Adotante</span>!
+                        </h1>
+                        <p id="profileDescription" class="profile-description">
+                            <i class="fas fa-paw"></i> Temos <span class="highlight" id="totalDogsAvailable">0</span>
+                            cães disponíveis esperando por você.
+                        </p>
+                    </div>
+                    <button class="btn-match" onclick="encontrarMatch()" id="matchBtn">
+                        <i class="fas fa-magic"></i> Encontrar meu Match
+                    </button>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats-grid">
+                    <div class="stat-card stat-primary">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="favoritesCountStat">0</h3>
+                                <p>Cães Favoritados</p>
+                            </div>
+                            <span class="stat-trend positive">+2 esta semana</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-success">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="requestsCount">0</h3>
+                                <p>Solicitações Enviadas</p>
+                            </div>
+                            <span class="stat-trend positive">+1 hoje</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-warning">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="chatsCount">0</h3>
+                                <p>Conversas Ativas</p>
+                            </div>
+                            <span class="stat-trend neutral">0 novas</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card stat-info">
+                        <div class="stat-content">
+                            <div class="stat-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <div class="stat-numbers">
+                                <h3 id="visitsCount">0</h3>
+                                <p>Visitas Agendadas</p>
+                            </div>
+                            <span class="stat-trend positive">+1 agendada</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Conteúdo Principal do Adotante -->
+        <div class="dashboard-content">
+            <!-- Seção de Busca Inteligente -->
+            <div class="search-section">
+                <h2 class="section-title">
+                    <i class="fas fa-search"></i> Busca Inteligente
+                </h2>
+                <div class="smart-search">
+                    <div class="search-box-large">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="searchDogs" placeholder="Buscar por nome, raça, características...">
+                        <button class="btn-primary" onclick="realizarBusca()">
+                            <i class="fas fa-search"></i> Buscar
+                        </button>
+                    </div>
+
+                    <button class="btn-filter-toggle" id="filterToggleBtn">
+                        <i class="fas fa-filter"></i> Filtros Avançados
+                    </button>
+
+                    <div class="advanced-filters" id="advancedFilters">
+                        <div class="filter-grid">
+                            <div class="filter-group">
+                                <label><i class="fas fa-ruler-combined"></i> Porte</label>
+                                <div class="filter-options">
+                                    <button class="filter-option" data-filter="porte"
+                                        data-value="pequeno">Pequeno</button>
+                                    <button class="filter-option" data-filter="porte" data-value="medio">Médio</button>
+                                    <button class="filter-option" data-filter="porte"
+                                        data-value="grande">Grande</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fas fa-birthday-cake"></i> Idade</label>
+                                <div class="filter-options">
+                                    <button class="filter-option" data-filter="idade"
+                                        data-value="filhote">Filhote</button>
+                                    <button class="filter-option" data-filter="idade" data-value="jovem">Jovem</button>
+                                    <button class="filter-option" data-filter="idade"
+                                        data-value="adulto">Adulto</button>
+                                    <button class="filter-option" data-filter="idade" data-value="idoso">Idoso</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fas fa-venus-mars"></i> Gênero</label>
+                                <div class="filter-options">
+                                    <button class="filter-option" data-filter="genero" data-value="macho">Macho</button>
+                                    <button class="filter-option" data-filter="genero" data-value="femea">Fêmea</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fas fa-map-marker-alt"></i> Localização</label>
+                                <input type="text" id="locationFilter" placeholder="Cidade, Estado">
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fas fa-heart"></i> Temperamento</label>
+                                <div class="filter-options">
+                                    <button class="filter-option" data-filter="temperamento"
+                                        data-value="docil">Dócil</button>
+                                    <button class="filter-option" data-filter="temperamento"
+                                        data-value="brincalhao">Brincalhão</button>
+                                    <button class="filter-option" data-filter="temperamento"
+                                        data-value="calmo">Calmo</button>
+                                    <button class="filter-option" data-filter="temperamento"
+                                        data-value="ativo">Ativo</button>
+                                </div>
+                            </div>
+
+                            <div class="filter-group">
+                                <label><i class="fas fa-home"></i> Compatibilidade</label>
+                                <div class="filter-options">
+                                    <button class="filter-option" data-filter="compatibilidade"
+                                        data-value="apartamento">Apartamento</button>
+                                    <button class="filter-option" data-filter="compatibilidade"
+                                        data-value="casa">Casa</button>
+                                    <button class="filter-option" data-filter="compatibilidade"
+                                        data-value="criancas">Com Crianças</button>
+                                    <button class="filter-option" data-filter="compatibilidade"
+                                        data-value="outros_pets">Com Outros Pets</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-actions">
+                            <button class="btn-secondary" onclick="limparFiltros()">
+                                <i class="fas fa-times"></i> Limpar Filtros
+                            </button>
+                            <button class="btn-primary" onclick="aplicarFiltros()">
+                                <i class="fas fa-check"></i> Aplicar Filtros
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Recomendações -->
+            <div class="recommendations-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-lightbulb"></i> Recomendados para Você
+                        <span class="section-badge" id="recommendationsCount">0</span>
+                    </h2>
+                    <div class="section-controls">
+                        <button class="btn-refresh" onclick="atualizarRecomendacoes()">
+                            <i class="fas fa-sync-alt"></i> Atualizar
+                        </button>
+                    </div>
+                </div>
+
+                <div class="recommendations-slider" id="recommendationsSlider">
+                    <!-- Cães recomendados serão carregados aqui -->
+                </div>
+            </div>
+
+            <!-- Seção de Cães Disponíveis -->
+            <div class="dogs-section">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fas fa-paw"></i> Cães Disponíveis para Adoção
+                        <span class="section-badge" id="availableDogsCount">0</span>
+                    </h2>
+                    <div class="section-controls">
+                        <div class="sort-options">
+                            <label><i class="fas fa-sort"></i> Ordenar por:</label>
+                            <select id="sortDogs" onchange="ordenarDogs()">
+                                <option value="recent">Mais Recentes</option>
+                                <option value="closest">Mais Próximos</option>
+                                <option value="urgent">Mais Urgentes</option>
+                                <option value="popular">Mais Populares</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dogs-grid" id="dogsGrid">
+                    <!-- Cães serão carregados aqui -->
+                    <div class="loading-dogs">
+                        <div class="spinner"></div>
+                        <p>Carregando cães disponíveis...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Estatísticas Pessoais -->
+            <div class="stats-section">
+                <h2 class="section-title">
+                    <i class="fas fa-chart-pie"></i> Minha Jornada de Adoção
+                </h2>
+                <div class="stats-grid">
+                    <div class="chart-card">
+                        <h3>Status das Minhas Solicitações</h3>
+                        <div class="chart-container">
+                            <canvas id="requestsChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="chart-card">
+                        <h3>Tipos de Cães que Busco</h3>
+                        <div class="chart-container">
+                            <canvas id="preferencesChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Dicas e Guias -->
+            <div class="tips-section">
+                <h2 class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Guia do Adotante
+                </h2>
+                <div class="tips-grid">
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-home"></i>
+                        </div>
+                        <h3>Preparação do Lar</h3>
+                        <p>Como preparar sua casa para receber um novo cãozinho</p>
+                        <button class="btn-tip" onclick="verDica('lar')">Ler mais</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3>Primeiros Dias</h3>
+                        <p>Cuidados especiais durante o período de adaptação</p>
+                        <button class="btn-tip" onclick="verDica('primeiros_dias')">Ler mais</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-stethoscope"></i>
+                        </div>
+                        <h3>Saúde e Vacinas</h3>
+                        <p>Cronograma de vacinação e cuidados veterinários</p>
+                        <button class="btn-tip" onclick="verDica('saude')">Ler mais</button>
+                    </div>
+
+                    <div class="tip-card">
+                        <div class="tip-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Processo de Adoção</h3>
+                        <p>Entenda todas as etapas até a adoção ser concluída</p>
+                        <button class="btn-tip" onclick="verDica('processo')">Ler mais</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal de Solicitação de Adoção -->
+        <div class="modal-overlay" id="adoptionModal">
+            <div class="modal-content">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+
+        <!-- Modal de Detalhes do Cão -->
+        <div class="modal-overlay" id="dogDetailModal">
+            <div class="modal-content">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+
+        <!-- Modal de Match Perfeito -->
+        <div class="modal-overlay" id="matchModal">
+            <div class="modal-content match-modal">
+                <!-- Conteúdo será carregado dinamicamente -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Floating Action Button -->
+    <div class="fab-container">
+        <button class="fab-main" id="fabMain">
+            <i class="fas fa-plus"></i>
+        </button>
+        <div class="fab-menu" id="fabMenu">
+            <button class="fab-item" onclick="solicitarAdocaoRapida()" title="Solicitar Adoção">
+                <i class="fas fa-heart"></i>
+            </button>
+            <button class="fab-item" onclick="agendarVisitaRapida()" title="Agendar Visita">
+                <i class="fas fa-calendar"></i>
+            </button>
+            <button class="fab-item" onclick="iniciarChatRapido()" title="Iniciar Chat">
+                <i class="fas fa-comment"></i>
+            </button>
+            <button class="fab-item" onclick="adicionarAosFavoritosRapido()" title="Adicionar Favorito">
+                <i class="fas fa-star"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="footer-logo">
+                    <i class="fas fa-paw"></i>
+                    <span>ResgataDog</span>
+                </div>
+                <p class="footer-tagline">Conectando você ao seu novo melhor amigo</p>
+                <div class="social-links">
+                    <a href="#" class="social-link whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="#" class="social-link instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link facebook">
+                        <i class="fab fa-facebook"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-links">
+                <h3>Adotante</h3>
+                <a href="meus-favoritos.html"><i class="fas fa-heart"></i> Meus Favoritos</a>
+                <a href="minhas-solicitacoes.html"><i class="fas fa-clipboard-list"></i> Minhas Solicitações</a>
+                <a href="perfil-adotante.html"><i class="fas fa-user-edit"></i> Meu Perfil</a>
+                <a href="chat.html"><i class="fas fa-comments"></i> Minhas Conversas</a>
+            </div>
+
+            <div class="footer-support">
+                <h3>Suporte ao Adotante</h3>
+                <p><i class="fas fa-question-circle"></i> Dúvidas sobre adoção?</p>
+                <p><i class="fas fa-phone"></i> (11) 99999-9999</p>
+                <button class="support-btn" onclick="abrirChatSuporte()">
+                    <i class="fas fa-headset"></i> Falar com Especialista
+                </button>
+            </div>
+
+            <div class="footer-newsletter">
+                <h3>Fique Atualizado</h3>
+                <p>Receba novos cães disponíveis</p>
+                <div class="newsletter-form">
+                    <input type="email" placeholder="Seu e-mail">
+                    <button><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Resgata Dog. Dashboard Adotante v2.0</p>
+            <div class="system-status">
+                <span class="status-indicator">
+                    <i class="fas fa-circle online"></i> Busca Ativa
+                </span>
+                <span class="status-indicator">
+                    <i class="fas fa-bell"></i> Notificações Ligadas
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/shared-functions.js"></script>
+    <script src="js/dashboard-adotante.js"></script>
+</body>
+
+</html>

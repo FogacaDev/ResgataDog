@@ -1,0 +1,677 @@
+/* RESET E TIPOGRAFIA MELHORADA */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFD166;
+    --dark: #2D3047;
+    --light: #F7FFF7;
+    --text: #333333;
+    --primary-rgb: 255, 107, 107;
+    --secondary-rgb: 78, 205, 196;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    color: var(--text);
+    background: linear-gradient(135deg, #a8a8a8 0%, #c3cfe2 100%);
+}
+
+/* NAVBAR MODERNA */
+.navbar {
+    width: 100%;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background:  #e6e6e68b;
+    backdrop-filter: blur(10px);
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border-bottom: 3px solid var(--accent);
+}
+
+.logo {
+    height: 80px;
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.05);
+}
+
+.navbar nav a {
+    margin-left: 2rem;
+    font-size: 1.1rem;
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.navbar nav a:hover {
+    background: var(--accent);
+    color: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* HERO SECTION COM LAYOUT DIVIDIDO */
+.hero {
+    width: 100%;
+    min-height: 60vh;
+    background: linear-gradient( #6a7df3 0%, #2e44d4 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    margin-top: 80px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-container {
+    max-width: 1200px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Texto do Hero */
+.hero-text {
+    text-align: left;
+    animation: slideInLeft 0.8s ease-out;
+}
+
+.hero-text h1 {
+    font-size: 3.2rem;
+    margin-bottom: 1.5rem;
+    color: var(--light);
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4);
+    line-height: 1.2;
+}
+
+.hero-text p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 500px;
+}
+
+/* Container para os botões em coluna */
+.hero-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: 300px;
+}
+
+/* Ajuste dos botões para ocupar largura total */
+.hero-buttons .btn-hero,
+.hero-buttons .btn-hero2 {
+    width: 100%;
+    justify-content: center;
+    margin: 0; /* Remove margens anteriores */
+}
+
+/* Estilo específico para o botão azul (adicione isso se ainda não tiver) */
+.btn-hero2::before {
+    content: '❤️';
+    font-size: 1.4rem;
+    animation: bounce 1s infinite alternate;
+}
+
+.btn-hero2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(107, 208, 255, 0.4);
+    background: linear-gradient(135deg, var(--primary) 0%, #0055cc 100%);
+}
+
+.btn-hero2:active {
+    transform: translateY(-2px);
+}
+
+/* Botão Hero */
+.btn-hero {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(#ff4040 0%, #FF8E8E 100%);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hero2 {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: linear-gradient(#002f70 0%, #006aff 100%);
+    color: white;
+    border: none;
+    padding: 1.2rem 3rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(107, 208, 255, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-hero::before {
+    content: '❤️';
+    font-size: 1.5rem;
+    animation: bounce 1s infinite alternate;
+}
+
+.btn-hero:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(255, 107, 107, 0.4);
+    background: linear-gradient(#ffffff 0%, #f6f1ee 100%);
+}
+
+.btn-hero:active {
+    transform: translateY(-2px);
+}
+
+/* Adicione isso APÓS o estilo do .btn-hero no seu CSS */
+
+.btn-hero2::before {
+    content: '🐾'; /* Emoji diferente para diferenciar */
+    font-size: 2.0rem;
+    animation: bounce 1s infinite alternate;
+}
+
+.btn-hero2:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(107, 208, 255, 0.4);
+    background: linear-gradient(#002f70 0%, #0055cc 100%);
+}
+
+.btn-hero2:active {
+    transform: translateY(-2px);
+}
+
+/* Imagem do Hero */
+.hero-image {
+    position: relative;
+    animation: slideInRight 0.8s ease-out 0.3s backwards;
+}
+
+.hero-image img {
+    width: 100%;
+    height: auto;
+    border-radius: 25px;
+    box-shadow:
+        0 25px 50px rgba(0, 0, 0, 0.3),
+        0 0 0 10px var(--accent),
+        0 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: perspective(1000px) rotateY(-5deg) rotateX(2deg);
+    transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.hero-image:hover img {
+    transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.03);
+    box-shadow:
+        0 30px 60px rgba(0, 0, 0, 0.4),
+        0 0 0 10px var(--secondary),
+        0 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+/* Elemento decorativo de patinhas */
+.hero-paws {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.1;
+}
+
+.hero-paws::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="35" cy="40" r="10" fill="white"/><circle cx="50" cy="35" r="10" fill="white"/><circle cx="65" cy="40" r="10" fill="white"/><circle cx="50" cy="65" r="15" fill="white"/></svg>');
+    background-size: 80px;
+    animation: floatPaws 20s linear infinite;
+}
+
+/* Efeito de destaque na imagem */
+.hero-image::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: linear-gradient(45deg,
+            transparent 0%,
+            rgba(var(--primary-rgb), 0.1) 25%,
+            rgba(var(--secondary-rgb), 0.1) 75%,
+            transparent 100%);
+    border-radius: 30px;
+    z-index: -1;
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+/* CATÁLOGO MODERNO */
+.dogs-section {
+    padding: 5rem 2rem;
+    text-align: center;
+    background: #ecececb3;
+}
+
+.dogs-section h2 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+    color: var(--dark);
+    position: relative;
+    display: inline-block;
+}
+
+.dogs-section h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: var(--secondary);
+    border-radius: 2px;
+}
+
+.dogs-container {
+    max-width: 1200px;
+    margin: 3rem auto 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2.5rem;
+    padding: 1rem;
+}
+
+/* CARDS MODERNOS */
+.dog-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: all 0.4s ease;
+    position: relative;
+    animation: cardFadeIn 0.6s ease forwards;
+}
+
+.dog-card:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.dog-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary), var(--secondary));
+}
+
+/* Garantir que o layout dos cards nunca mude ao carregar imagens */
+.dog-card img {
+    width: 100%;
+    height: 280px;        /* altura fixa */
+    object-fit: cover;
+    display: block;
+}
+
+.dog-card:hover img {
+    transform: scale(1.05);
+}
+
+.dog-card h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1.6rem;
+    color: var(--dark);
+    padding: 0 1.5rem;
+}
+
+.dog-card p {
+    padding: 0 1.5rem;
+    color: #666;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.dog-card button {
+    margin: 0 1.5rem 2rem;
+    padding: 0.8rem 2rem;
+    border: none;
+    background: linear-gradient(135deg, var(--secondary) 0%, #6AE3E7 100%);
+    color: white;
+    border-radius: 50px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    width: calc(100% - 3rem);
+}
+
+.dog-card button:hover {
+    background: linear-gradient(135deg, #45C9C4 0%, #5AD4D8 100%);
+    transform: scale(1.05);
+}
+
+/* FOOTER */
+.footer {
+    background: var(--dark);
+    color: white;
+    padding: 3rem 2rem 1rem;
+    margin-top: 0rem;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-section h4 {
+    color: var(--accent);
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.footer-logo {
+    height: 80px;
+    margin-bottom: 0;
+    filter: brightness(0) invert(1);
+}
+
+.social-icons a {
+    display: block;
+    color: white;
+    text-decoration: none;
+    margin-bottom: 0.5rem;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--accent);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 1.5rem;
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+}
+
+/* ANIMAÇÕES */
+
+@keyframes cardFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideInRight {
+    from {
+        opacity: 0;
+        transform: translateX(40px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes floatPaws {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+        opacity: 0.1;
+    }
+
+    25% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.2;
+    }
+
+    75% {
+        opacity: 0.15;
+    }
+
+    100% {
+        transform: translate(100px, 100px) rotate(360deg);
+        opacity: 0.1;
+    }
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.8;
+        transform: scale(1.02);
+    }
+}
+
+@keyframes bounce {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-3px);
+    }
+}
+
+.dog-card {
+    animation: fadeIn 0.6s ease forwards;
+}
+
+.dog-card:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dog-card:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 968px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 3rem;
+    }
+
+    .hero-text {
+        text-align: center;
+        order: 2;
+    }
+
+    .hero-text h1 {
+        font-size: 2.5rem;
+    }
+
+    .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-image {
+        order: 1;
+        max-width: 450px;
+        margin: 0 auto;
+    }
+
+    .hero-image img {
+        transform: perspective(1000px) rotateY(0deg) rotateX(2deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        min-height: 90vh;
+        margin-top: 70px;
+        padding: 1.5rem;
+    }
+
+    .hero-text h1 {
+        font-size: 2.2rem;
+    }
+
+    .hero-text p {
+        font-size: 1.1rem;
+    }
+
+    .hero-image {
+        max-width: 350px;
+    }
+
+    .navbar {
+        padding: 1rem;
+    }
+
+    .navbar nav a {
+        margin-left: 1rem;
+        padding: 0.4rem 0.8rem;
+        font-size: 1rem;
+    }
+
+    .dogs-container {
+        grid-template-columns: 1fr;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-container {
+        gap: 2rem;
+    }
+
+    .hero-text h1 {
+        font-size: 1.8rem;
+    }
+
+    .btn-hero {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+
+    .hero-image {
+        max-width: 300px;
+    }
+}
+
+    @media (max-width: 968px) {
+    .hero-buttons {
+        max-width: 250px;
+        margin: 0 auto; /* Centraliza na tela */
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-buttons {
+        max-width: 100%;
+    }
+    
+    .hero-buttons .btn-hero,
+    .hero-buttons .btn-hero2 {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+    }
+}
+/* Adicione ao seu style.css */
+
+.dogs-container {
+    /* Otimiza renderização */
+    transform: translateZ(0);
+    will-change: contents;
+}
+
+/* Prevenir animação em elementos sendo substituídos */
+.dog-card {
+    animation: fadeIn 0.6s ease forwards;
+    /* Garantir que a animação só rode uma vez */
+    animation-iteration-count: 1;
+}
+
+/* Otimizar imagens */
+.dog-card img {
+    opacity: 0;
+    animation: fadeInImage 0.3s ease forwards;
+    animation-delay: 0.1s;
+}
+
+@keyframes fadeInImage {
+    to {
+        opacity: 1;
+    }
+}

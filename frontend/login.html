@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResgataDog - Login</title>
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/style.css"> <!-- Para manter consistência -->
+</head>
+<body class="login-body">
+
+<div class="login-overlay">
+
+    <div class="login-box">
+        <!-- Botão Voltar no canto superior -->
+        <button class="btn-voltar" onclick="window.location.href='index.html'">
+            ← Voltar para Home
+        </button>
+        
+        <h1>🐶 ResgataDog</h1>
+
+        <select id="tipoUsuario" class="login-select">
+            <option value="adotante">Adotante</option>
+            <option value="divulgador">Doador (ONG/Pessoa)</option>
+        </select>
+
+        <input type="email" id="email" class="login-input" placeholder="E-mail">
+        <input type="password" id="senha" class="login-input" placeholder="Senha">
+
+        <button onclick="login()" class="login-btn">Entrar</button>
+
+        <p class="cadastro">
+            Não tem conta?
+            <a href="#" onclick="abrirCadastro()">Cadastre-se aqui</a>
+        </p>
+    </div>
+
+</div>
+
+<script src="js/login.js"></script>
+</body>
+</html>

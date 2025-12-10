@@ -1,0 +1,419 @@
+/* css/cadastro.css */
+/* Estilos específicos para a página de cadastro */
+
+:root {
+    --primary: #FF6B6B;
+    --secondary: #4ECDC4;
+    --accent: #FFD166;
+    --dark: #2D3047;
+    --light: #F7FFF7;
+    --success: #06D6A0;
+    --error: #EF476F;
+}
+
+.cadastro-box {
+    background: rgba(255, 255, 255, 0.12); /* transparência suave */
+    backdrop-filter: blur(22px) saturate(180%);
+    -webkit-backdrop-filter: blur(22px) saturate(180%);
+
+    padding: 2.5rem 2rem;
+
+    width: 100%;
+    max-width: 520px;
+    max-height: 90vh;          /* >>> permite rolagem elegante */
+    overflow-y: auto;          /* >>> scroll interno */
+    overflow-x: hidden;
+
+    border-radius: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    box-shadow:
+        0 10px 25px rgba(0, 0, 0, 0.15),
+        0 4px 10px rgba(0, 0, 0, 0.10);
+
+    position: relative;
+
+    animation: fadeSlide 0.55s ease-out;
+}
+
+
+
+.cadastro-box::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        145deg,
+        rgba(255, 255, 255, 0.22),
+        rgba(255, 255, 255, 0.05)
+    );
+    border-radius: inherit;
+    pointer-events: none;
+}
+
+.cadastro-box::after {
+    content: "";
+    position: absolute;
+    top: -40px;
+    left: -40px;
+    width: 120px;
+    height: 120px;
+    background: rgba(255, 255, 255, 0.15);
+    filter: blur(40px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+
+
+.cadastro-box h1 {
+    margin-bottom: 2rem;
+    color: var(--dark);
+    font-size: 2.2rem;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.8rem;
+    position: relative;
+}
+
+.cadastro-box h1::before {
+    content: '🐶';
+    font-size: 1.8rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Scroll delicado e minimalista */
+.cadastro-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cadastro-box::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+}
+
+.cadastro-box::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    backdrop-filter: blur(5px);
+}
+
+.cadastro-box::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.5);
+}
+
+
+/* Grupo de formulário */
+.form-group {
+    margin-bottom: 1.2rem;
+    position: relative;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: var(--dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding-left: 0.5rem;
+}
+
+/* Campos específicos do cadastro */
+.cadastro-input, 
+.cadastro-select {
+    width: 100%;
+    padding: 1rem 1.2rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 12px;
+    font-size: 1rem;
+    background: rgba(255, 255, 255, 0.95);
+    transition: all 0.3s ease;
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+}
+
+.cadastro-input:focus, 
+.cadastro-select:focus {
+    outline: none;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px rgba(78, 205, 196, 0.2);
+    background: white;
+}
+
+/* Estilo para campos obrigatórios */
+.cadastro-input:required + label::after {
+    content: ' *';
+    color: var(--primary);
+}
+
+/* Container dos campos extras do divulgador */
+#camposDivulgador {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 1.5rem;
+    border-radius: 15px;
+    margin: 1.5rem 0;
+    border: 2px dashed rgba(78, 205, 196, 0.3);
+    transition: all 0.3s ease;
+}
+
+#camposDivulgador.visible {
+    border-color: var(--secondary);
+    background: rgba(78, 205, 196, 0.05);
+    animation: slideDown 0.5s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Botão de cadastro */
+.cadastro-btn {
+    width: 100%;
+    padding: 1.1rem;
+    margin: 2rem 0 1rem;
+    border: none;
+    background: linear-gradient(135deg, var(--secondary) 0%, #6AE3E7 100%);
+    color: white;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 20px rgba(78, 205, 196, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.cadastro-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 25px rgba(78, 205, 196, 0.4);
+    background: linear-gradient(135deg, #45C9C4 0%, #5AD4D8 100%);
+}
+
+.cadastro-btn:active {
+    transform: translateY(0);
+}
+
+.cadastro-btn::after {
+    position: absolute;
+    right: 1.5rem;
+    font-size: 1.2rem;
+    animation: bounce 1.2s infinite alternate;
+}
+
+/* Efeito de loading no botão */
+.cadastro-btn.loading {
+    opacity: 0.8;
+    cursor: not-allowed;
+}
+
+.cadastro-btn.loading::after {
+    content: '⏳';
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Mensagens de feedback */
+.feedback-message {
+    padding: 1rem;
+    border-radius: 10px;
+    margin: 1rem 0;
+    text-align: center;
+    font-weight: 500;
+    animation: slideIn 0.3s ease;
+    display: none;
+}
+
+.feedback-message.success {
+    background: rgba(6, 214, 160, 0.1);
+    color: var(--dark);
+    border: 2px solid var(--success);
+    display: block;
+}
+
+.feedback-message.error {
+    background: rgba(239, 71, 111, 0.1);
+    color: var(--dark);
+    border: 2px solid var(--error);
+    display: block;
+}
+
+/* Validação em tempo real */
+.input-error {
+    border-color: var(--error) !important;
+    background: rgba(239, 71, 111, 0.05) !important;
+}
+
+.input-success {
+    border-color: var(--success) !important;
+}
+
+.error-message {
+    color: var(--error);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
+    padding-left: 0.5rem;
+    display: none;
+}
+
+.error-message.show {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+/* Checkbox de termos */
+.termos-check {
+    display: flex;
+    align-items: center;
+    margin: 1.5rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 10px;
+}
+
+.termos-check input[type="checkbox"] {
+    margin-right: 0.8rem;
+    width: 18px;
+    height: 18px;
+    accent-color: var(--secondary);
+    cursor: pointer;
+}
+
+.termos-check label {
+    color: var(--dark);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.termos-check a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.termos-check a:hover {
+    text-decoration: underline;
+}
+
+/* Responsividade */
+@media (max-width: 500px) {
+    .cadastro-box {
+        padding: 2rem 1.5rem;
+        max-width: 95%;
+        margin-top: 1rem;
+    }
+    
+    .cadastro-box h1 {
+        font-size: 1.8rem;
+    }
+    
+    .cadastro-input, 
+    .cadastro-select {
+        padding: 0.9rem 1rem;
+        font-size: 0.95rem;
+    }
+    
+    #camposDivulgador {
+        padding: 1rem;
+    }
+    
+    .cadastro-btn {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+}
+
+/* Animação de entrada */
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.cadastro-box {
+    animation: slideUp 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+}
+
+/* Botão voltar estilizado */
+.btn-voltar {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--dark);
+    border: 1px solid rgba(255, 107, 107, 0.3);
+    padding: 0.6rem 1.2rem;
+    border-radius: 25px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.btn-voltar:hover {
+    background: rgba(255, 107, 107, 0.1);
+    border-color: var(--primary);
+    transform: translateX(-5px);
+}
+
+/* Animação para o emoji no título */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+/* Efeito de brilho sutil */
+.cadastro-box::after {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+    /* Centralização total do painel */
+.login-body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url('../img/bg.jpg') no-repeat center/cover; /* se quiser fundo */
+}
+
+@keyframes fadeSlide {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(0.97);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
